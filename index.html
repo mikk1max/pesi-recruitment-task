@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Materiały edukacyjne</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:ital@0;1&family=Rubik:ital,wght@0,500;1,500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind config -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              white: "#ffffff",
+              whiteblue: "#f9fafc",
+              lightgrey: "#f4f5f8",
+              grey: "#919191",
+              altgrey: "#686868",
+              darkgrey: "#585656",
+              black: "#202020",
+              purple: "#ad4eec",
+              blue: "#4ea2ec",
+              orange: "#ff7700",
+              darkblue: "#003ff8f",
+              darkerblue: "#062d5e",
+            },
+            fontFamily: {
+              nunito: ["Nunito", "sans-serif"],
+              rubik: ["Rubik", "sans-serif"],
+            },
+            fontSize: {
+              "nunito-16-bold": ["16px", { fontWeight: "700" }],
+              "nunito-16": ["16px", { fontWeight: "400" }],
+              "rubik-26": ["26px", { fontWeight: "500" }],
+              "rubik-22": ["22px", { fontWeight: "500" }],
+              "rubik-20": ["20px", { fontWeight: "500" }],
+              "rubik-16": ["16px", { fontWeight: "500" }],
+            },
+            boxShadow: {
+              "custom-blue": "0 2px 4px 0 rgba(6, 45, 94, 0.1)",
+              "custom-blue-lg": "0 3px 20px 0 rgba(6, 45, 94, 0.1)",
+              "custom-blue-xl": "0 20px 50px 0 rgba(6, 45, 94, 0.1)",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-whiteblue font-nunito">
+    <header
+      class="bg-white h-16 px-5 py-[9px] flex gap-6 justify-between items-center shadow-custom-blue"
+    >
+      <a href="/" aria-label="Strona główna">
+        <img src="/assets/logo.svg" alt="Logo" />
+      </a>
+
+      <!-- Avatar + Dropdown -->
+      <nav
+        class="relative group flex items-center w-[106px] justify-between cursor-pointer"
+        aria-label="User menu"
+      >
+        <img src="/assets/avatar.svg" alt="Avatar użytkownika" />
+        <span class="text-nunito-16 text-darkgrey">Basia</span>
+        <button aria-haspopup="true" aria-expanded="false">
+          <svg class="icon w-[10px] h-[6px]">
+            <use
+              xlink:href="/assets/icons.svg#icon-arrow-down"
+              class="fill-none stroke-black w-full h-full"
+            />
+          </svg>
+        </button>
+
+        <!-- Dropdown -->
+        <div
+          class="absolute right-0 top-full z-20 pt-2 w-[250px] xl:w-[310px] bg-transparent opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-opacity duration-200"
+        >
+          <div class="bg-white mt-5 rounded-[6px] shadow-custom-blue-xl">
+            <ul id="menu" class="p-[20px]">
+              <li class="menu-item">
+                <a
+                  href="#"
+                  class="flex items-center gap-2.5 px-2.5 py-2.5 rounded hover:bg-lightgrey transition-colors duration-200"
+                >
+                  <svg class="icon w-5 h-5">
+                    <use
+                      xlink:href="/assets/icons.svg#icon-tabs"
+                      class="fill-grey stroke-none"
+                    />
+                  </svg>
+                  <span class="text-nunito-16 text-altgrey">Moje kolekcje</span>
+                </a>
+              </li>
+              <li class="menu-item">
+                <a
+                  href="#"
+                  class="flex items-center gap-2.5 px-2.5 py-2.5 rounded hover:bg-lightgrey transition-colors duration-200"
+                >
+                  <svg class="icon w-5 h-5">
+                    <use
+                      xlink:href="/assets/icons.svg#icon-download"
+                      class="fill-grey stroke-none"
+                    />
+                  </svg>
+                  <span class="text-nunito-16 text-altgrey">Pobrania</span>
+                </a>
+              </li>
+              <li class="menu-item">
+                <a
+                  href="#"
+                  class="flex items-center gap-2.5 px-2.5 py-2.5 rounded hover:bg-lightgrey transition-colors duration-200"
+                >
+                  <svg class="icon w-5 h-5">
+                    <use
+                      xlink:href="/assets/icons.svg#icon-user"
+                      class="fill-grey stroke-none"
+                    />
+                  </svg>
+                  <span class="text-nunito-16 text-altgrey">Edytuj dane</span>
+                </a>
+              </li>
+              <li class="menu-item">
+                <a
+                  href="#"
+                  class="flex items-center gap-2.5 px-2.5 py-2.5 rounded hover:bg-lightgrey transition-colors duration-200"
+                >
+                  <svg class="icon w-5 h-5">
+                    <use
+                      xlink:href="/assets/icons.svg#icon-cards"
+                      class="fill-grey stroke-none"
+                    />
+                  </svg>
+                  <span class="text-nunito-16 text-altgrey"
+                    >Historia płatności</span
+                  >
+                </a>
+              </li>
+              <li class="menu-item">
+                <a
+                  href="#"
+                  class="flex items-center gap-2.5 px-2.5 py-2.5 rounded hover:bg-lightgrey transition-colors duration-200"
+                >
+                  <svg class="icon w-5 h-5">
+                    <use
+                      xlink:href="/assets/icons.svg#icon-locker"
+                      class="fill-grey stroke-none"
+                    />
+                  </svg>
+                  <span class="text-nunito-16 text-altgrey">Zmień hasło</span>
+                </a>
+              </li>
+              <li><hr class="my-2 border-[#E3E3E3]" /></li>
+              <li class="menu-item">
+                <a
+                  href="#"
+                  class="flex items-center gap-2.5 px-2.5 py-2.5 rounded hover:bg-lightgrey transition-colors duration-200"
+                >
+                  <svg class="icon w-5 h-5">
+                    <use
+                      xlink:href="/assets/icons.svg#icon-exit"
+                      class="fill-grey stroke-none"
+                    />
+                  </svg>
+                  <span class="text-nunito-16 text-altgrey">Wyloguj się</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main content -->
+    <main class="max-w-[1110px] mx-auto my-8 px-5 flex flex-col gap-6">
+      <!-- Page header -->
+      <section class="flex flex-col gap-5">
+        <div
+          class="flex flex-col lg:flex-row gap-6 justify-between items-center"
+        >
+          <div class="flex gap-2.5">
+            <h1 class="text-rubik-26 font-rubik text-black">
+              Materiały edukacyjne
+            </h1>
+            <span class="text-nunito-16 text-grey">(456)</span>
+          </div>
+          <form class="relative">
+            <label for="search" class="sr-only">Szukaj materiałów</label>
+            <input
+              type="text"
+              id="search"
+              placeholder="Szukaj"
+              class="w-[270px] h-10 pl-2.5 pr-8 py-2.5 rounded-[5px] shadow-custom-blue-lg placeholder:text-nunito-16 placeholder:text-darkgrey outline-none"
+            />
+            <svg class="absolute top-1/2 right-2 w-5 h-5 -translate-y-1/2">
+              <use
+                xlink:href="/assets/icons.svg#icon-search"
+                class="fill-none stroke-current"
+              />
+            </svg>
+          </form>
+        </div>
+        <p
+          class="text-nunito-16 text-darkgrey break-words text-center lg:text-left"
+        >
+          Wczesnoszkolni.pl - Materiały edukacyjne
+        </p>
+      </section>
+
+      <!-- Cards -->
+      <section class="flex flex-col items-center lg:flex-row gap-12 lg:gap-6">
+        <!-- Card 1 -->
+        <article class="flex flex-col gap-6 lg:gap-[60px] relative">
+          <figure
+            class="relative overflow-hidden rounded-[21px] hover:cursor-pointer"
+          >
+            <img
+              src="/assets/background@1x.png"
+              srcset="
+                /assets/background@1x.png 1x,
+                /assets/background@2x.png 2x
+              "
+              alt="Karty pracy"
+              class="hover:scale-105 transition-transform duration-300 ease-in-out"
+            />
+            <figcaption
+              class="absolute inset-0 py-5 lg:py-10 px-5 text-white text-center text-rubik-22 font-rubik pointer-events-none"
+            >
+              Inspiracje plastyczne
+            </figcaption>
+          </figure>
+
+          <div
+            class="group relative inline-flex items-center gap-3 xl:gap-5 w-fit hover:cursor-pointer"
+          >
+            <span
+              class="absolute left-0 top-0 h-full w-[60px] rounded-[30px] bg-purple/10 transition-all duration-300 group-hover:w-[calc(100%)] z-0"
+            ></span>
+            <span
+              class="flex w-[60px] h-[60px] items-center justify-center rounded-[30px] relative z-10"
+            >
+              <svg class="icon w-[30px] h-[30px]">
+                <use
+                  xlink:href="/assets/icons.svg#icon-pencil"
+                  class="fill-purple stroke-none"
+                />
+              </svg>
+            </span>
+            <p
+              class="relative pr-[20px] z-10 text-rubik-16 xl:text-rubik-20 text-black font-rubik"
+            >
+              Karty pracy
+            </p>
+          </div>
+
+          <img
+            src="/assets/owl@1x.png"
+            srcset="/assets/owl@1x.png 1x, /assets/owl@2x.png 2x"
+            alt="Sowa"
+            class="w-[160px] md:w-[180px] lg:w-[200px] xl:w-[220px] absolute top-0 lg:-top-[20px] xl:-top-[40px] left-1/2 -translate-x-1/2 translate-y-1/2 pointer-events-none"
+          />
+        </article>
+
+        <!-- Card 2 -->
+        <article class="flex flex-col gap-6 lg:gap-[60px] relative">
+          <figure
+            class="relative overflow-hidden rounded-[21px] hover:cursor-pointer"
+          >
+            <img
+              src="/assets/background@1x.png"
+              srcset="
+                /assets/background@1x.png 1x,
+                /assets/background@2x.png 2x
+              "
+              alt="Inspiracje plastyczne"
+              class="hover:scale-105 transition-transform duration-300 ease-in-out"
+            />
+            <figcaption
+              class="absolute inset-0 py-5 lg:py-10 px-5 text-white text-center text-rubik-22 font-rubik pointer-events-none"
+            >
+              Inspiracje plastyczne
+            </figcaption>
+          </figure>
+
+          <div
+            class="group relative inline-flex items-center gap-3 xl:gap-5 w-fit hover:cursor-pointer"
+          >
+            <span
+              class="absolute left-0 top-0 h-full w-[60px] rounded-[30px] bg-blue/10 transition-all duration-300 group-hover:w-[calc(100%)] z-0"
+            ></span>
+            <span
+              class="flex w-[60px] h-[60px] items-center justify-center rounded-[30px] relative z-10"
+            >
+              <svg class="icon w-[30px] h-[30px]">
+                <use
+                  xlink:href="/assets/icons.svg#icon-brush"
+                  class="fill-blue stroke-none"
+                />
+              </svg>
+            </span>
+            <p
+              class="relative pr-[20px] z-10 text-rubik-16 xl:text-rubik-20 text-black font-rubik"
+            >
+              Inspiracje plastyczne
+            </p>
+          </div>
+
+          <img
+            src="/assets/owl@1x.png"
+            srcset="/assets/owl@1x.png 1x, /assets/owl@2x.png 2x"
+            alt="Sowa"
+            class="w-[160px] md:w-[180px] lg:w-[200px] xl:w-[220px] absolute top-0 lg:-top-[20px] xl:-top-[40px] left-1/2 -translate-x-1/2 translate-y-1/2 pointer-events-none"
+          />
+        </article>
+
+        <!-- Card 3 -->
+        <article class="flex flex-col gap-6 lg:gap-[60px] relative">
+          <figure
+            class="relative overflow-hidden rounded-[21px] hover:cursor-pointer"
+          >
+            <img
+              src="/assets/background@1x.png"
+              srcset="
+                /assets/background@1x.png 1x,
+                /assets/background@2x.png 2x
+              "
+              alt="Dyplomy i podziękowania"
+              class="hover:scale-105 transition-transform duration-300 ease-in-out"
+            />
+            <figcaption
+              class="absolute inset-0 py-5 lg:py-10 px-5 text-white text-center text-rubik-22 font-rubik pointer-events-none"
+            >
+              Inspiracje plastyczne
+            </figcaption>
+          </figure>
+
+          <div
+            class="group relative inline-flex items-center gap-3 xl:gap-5 w-fit hover:cursor-pointer"
+          >
+            <span
+              class="absolute left-0 top-0 h-full w-[60px] rounded-[30px] bg-orange/10 transition-all duration-300 group-hover:w-[calc(100%)] z-0"
+            ></span>
+            <span
+              class="flex w-[60px] h-[60px] items-center justify-center rounded-[30px] relative z-10"
+            >
+              <svg class="icon w-[30px] h-[30px]">
+                <use
+                  xlink:href="/assets/icons.svg#icon-award"
+                  class="fill-orange stroke-none"
+                />
+              </svg>
+            </span>
+            <p
+              class="relative pr-[20px] z-10 text-rubik-16 xl:text-rubik-20 text-black font-rubik"
+            >
+              Dyplomy i podziękowania
+            </p>
+          </div>
+
+          <img
+            src="/assets/owl@1x.png"
+            srcset="/assets/owl@1x.png 1x, /assets/owl@2x.png 2x"
+            alt="Sowa"
+            class="w-[160px] md:w-[180px] lg:w-[200px] xl:w-[220px] absolute top-0 lg:-top-[20px] xl:-top-[40px] left-1/2 -translate-x-1/2 translate-y-1/2 pointer-events-none"
+          />
+        </article>
+      </section>
+    </main>
+
+    <!-- Script for menu item active state -->
+    <script>
+      const menuItems = document.querySelectorAll("#menu .menu-item");
+
+      menuItems.forEach((item) => {
+        item.addEventListener("click", (e) => {
+          menuItems.forEach((i) => {
+            i.querySelector("span").classList.remove("text-orange");
+            i.querySelector("svg use").classList.remove("fill-orange");
+          });
+
+          item.querySelector("span").classList.add("text-orange");
+          item.querySelector("svg use").classList.add("fill-orange");
+        });
+      });
+    </script>
+  </body>
+</html>
